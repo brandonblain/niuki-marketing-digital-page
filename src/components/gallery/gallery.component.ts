@@ -66,7 +66,7 @@ export class GalleryComponent {
       type: 'video', 
       title: 'Campaña SuperBowl', 
       thumb: 'https://res.cloudinary.com/dip259ppv/image/upload/v1770749273/asf_ztw0kx.png', 
-      src: 'https://res.cloudinary.com/dip259ppv/video/upload/v1770313693/ajas_1_oztzzc.mp4', 
+      src: 'https://res.cloudinary.com/dip259ppv/video/upload/v1770313694/ajas_4_ean24o.mp4', 
       aspect: 'vertical' 
     }
   ];
