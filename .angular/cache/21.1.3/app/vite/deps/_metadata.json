@@ -1,0 +1,34 @@
+{
+  "hash": "6dbe8210",
+  "configHash": "ae62f6ec",
+  "lockfileHash": "284e483f",
+  "browserHash": "17cf2087",
+  "optimized": {
+    "@angular/common": {
+      "src": "../../../../../../node_modules/@angular/common/fesm2022/common.mjs",
+      "file": "@angular_common.js",
+      "fileHash": "262f4832",
+      "needsInterop": false
+    },
+    "@angular/core": {
+      "src": "../../../../../../node_modules/@angular/core/fesm2022/core.mjs",
+      "file": "@angular_core.js",
+      "fileHash": "8a4b9bbd",
+      "needsInterop": false
+    },
+    "@angular/platform-browser": {
+      "src": "../../../../../../node_modules/@angular/platform-browser/fesm2022/platform-browser.mjs",
+      "file": "@angular_platform-browser.js",
+      "fileHash": "de2707c8",
+      "needsInterop": false
+    }
+  },
+  "chunks": {
+    "chunk-IBY33OMF": {
+      "file": "chunk-IBY33OMF.js"
+    },
+    "chunk-WBPFHICS": {
+      "file": "chunk-WBPFHICS.js"
+    }
+  }
+}

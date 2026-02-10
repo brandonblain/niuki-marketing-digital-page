@@ -1,0 +1,120 @@
+<section id="gallery" class="py-24 bg-gray-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-16">
+      <h2 class="text-base text-[#ff5a00] font-semibold tracking-wide uppercase">Nuestros Trabajos</h2>
+      <p class="mt-2 text-4xl font-extrabold text-gray-900 tracking-tight sm:text-5xl">
+        Galería de Proyectos
+      </p>
+      <p class="mt-4 text-xl text-gray-500">
+        Una selección de contenido 9:16 y 1:1 diseñado para convertir.
+      </p>
+    </div>
+
+    <!-- Masonry Layout using CSS Columns -->
+    <div class="columns-1 md:columns-2 lg:columns-3 gap-6 space-y-6">
+      @for (project of projects; track project.id) {
+        <div 
+          class="break-inside-avoid relative group cursor-pointer overflow-hidden rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300"
+          (click)="openProject(project)"
+        >
+          <!-- Image Container -->
+          <div class="relative w-full">
+             <img 
+               [src]="project.thumb" 
+               [alt]="project.title"
+               class="w-full h-auto object-cover transform transition-transform duration-700 group-hover:scale-110"
+               loading="lazy"
+             >
+             
+             <!-- Overlay -->
+             <div class="absolute inset-0 bg-gradient-to-t from-blue-900/90 via-blue-900/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+               <span class="text-[#ff5a00] text-sm font-bold uppercase tracking-wider mb-1">{{ project.type === 'video' ? 'Video 9:16' : 'Post 1:1' }}</span>
+               <h3 class="text-white text-xl font-bold">{{ project.title }}</h3>
+               <p class="text-gray-300 text-sm mt-2 opacity-0 group-hover:opacity-100 transition-opacity delay-100 duration-300 transform translate-y-4 group-hover:translate-y-0">
+                 Click para ver detalle
+               </p>
+             </div>
+             
+             <!-- Type Icon Badge -->
+             <div class="absolute top-4 right-4 bg-white/20 backdrop-blur-sm p-2 rounded-full text-white shadow-sm">
+               @if (project.type === 'video') {
+                 <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                 </svg>
+               } @else {
+                 <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                 </svg>
+               }
+             </div>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+
+  <!-- Lightbox Modal -->
+  @if (selectedProject()) {
+    <div class="fixed inset-0 z-[60] overflow-y-auto" role="dialog" aria-modal="true">
+      <div class="flex items-center justify-center min-h-screen px-4 pt-4 pb-20 text-center sm:block sm:p-0">
+        
+        <!-- Background Overlay -->
+        <div class="fixed inset-0 transition-opacity" aria-hidden="true" (click)="closeProject()">
+          <div class="absolute inset-0 gallery-overlay opacity-95"></div>
+        </div>
+
+        <!-- Center content vertically -->
+        <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
+
+        <!-- Modal Panel -->
+        <div 
+          class="inline-block align-bottom bg-transparent rounded-lg text-left overflow-hidden transform transition-all sm:my-8 sm:align-middle w-full max-w-lg"
+          [class.max-w-lg]="selectedProject()?.aspect === 'vertical'"
+          [class.max-w-3xl]="selectedProject()?.aspect === 'square'"
+        >
+          <div class="bg-white rounded-2xl shadow-2xl overflow-hidden relative">
+             <button 
+               (click)="closeProject()"
+               class="absolute top-4 right-4 z-10 bg-black/50 hover:bg-black/70 text-white rounded-full p-2 transition-colors"
+             >
+               <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+               </svg>
+             </button>
+
+             <div class="w-full flex justify-center bg-gray-900">
+               @if (selectedProject()?.type === 'video') {
+                 <!-- Video Autoplay Implementation -->
+                 <video 
+                   [src]="selectedProject()?.src" 
+                   class="w-full h-auto object-cover max-h-[80vh] bg-black" 
+                   autoplay 
+                   loop 
+                   muted 
+                   playsinline 
+                   controls
+                 ></video>
+               } @else {
+                 <img [src]="selectedProject()?.src" class="w-full h-auto object-cover max-h-[80vh]" [alt]="selectedProject()?.title">
+               }
+             </div>
+             
+             <div class="p-6 bg-white">
+               <h3 class="text-2xl font-bold text-gray-900">{{ selectedProject()?.title }}</h3>
+               <p class="mt-2 text-gray-600">Este proyecto refleja la identidad visual y estrategia de marketing que aplicamos en Niuki.</p>
+               <div class="mt-4 flex gap-2">
+                 <span class="inline-flex items-center px-3 py-0.5 rounded-full text-sm font-medium bg-blue-100 text-blue-800">
+                   {{ selectedProject()?.type === 'video' ? 'Video Reels' : 'Diseño Gráfico' }}
+                 </span>
+                 <span class="inline-flex items-center px-3 py-0.5 rounded-full text-sm font-medium bg-orange-100 text-orange-800">
+                   Engagement High
+                 </span>
+               </div>
+             </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+</section>
